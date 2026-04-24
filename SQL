@@ -1,0 +1,26 @@
+CREATE DATABASE emprestimos;
+USE emprestimos;
+CREATE TABLE equipamentos (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   nome VARCHAR(100),
+   status VARCHAR(20) DEFAULT 'DISPONIVEL'
+);
+CREATE TABLE emprestimos (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   equipamento_id INT,
+   usuario VARCHAR(100),
+   data_saida DATETIME,
+   data_retorno DATETIME NULL,
+   status VARCHAR(20) DEFAULT 'EM_USO',
+   FOREIGN KEY (equipamento_id) REFERENCES equipamentos(id)
+);
+INSERT INTO equipamentos (nome, status) VALUES
+('Notebook Dell', 'DISPONIVEL'),
+('Projetor Epson', 'DISPONIVEL'),
+('Mouse Logitech', 'DISPONIVEL'),
+('Teclado Mecânico', 'DISPONIVEL'),
+('Monitor LG 24"', 'DISPONIVEL'),
+('Câmera Canon', 'DISPONIVEL'),
+('Tablet Samsung', 'DISPONIVEL');
+select * from equipamentos;
+select * from emprestimos;
